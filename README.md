@@ -1,6 +1,6 @@
 # Elyrion AutoDevOps — PoC агентной системы управления инфраструктурой
 
-Данный проект является частью проектной работы и полностью состоит из двух репозиториев, [проект сокомандника](https://github.com/AlexeyVorobyev/elyrion-project-deployment-subagent)
+Данный проект является частью проектной работы (ВКР) и полностью состоит из двух репозиториев, [проект сокомандника](https://github.com/AlexeyVorobyev/elyrion-project-deployment-subagent)
 
 ## 1. Контекст задачи
 
