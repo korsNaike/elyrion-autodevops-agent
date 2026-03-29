@@ -1,0 +1,51 @@
+%% C4-представление уровня контейнеров: это читаемая карта архитектуры, а не буквальная нотация C4
+flowchart TB
+    User["Пользователь"]
+    Frontend["Чатовый интерфейс / UI действий"]
+
+    subgraph Platform["Платформенный backend Elyrion"]
+        API["HTTP / WebSocket входной слой"]
+        Scheduler["Workers / планировщик"]
+        Registry["Реестр агентов"]
+        Runtime["Среда оркестрации"]
+        Policy["Policy / движок подтверждений"]
+        Gateway["Шлюз инструментов"]
+        Retrieval["Слой retrieval"]
+        Storage["Операционное хранилище"]
+        Vector["Векторное хранилище"]
+        Audit["Аудит / наблюдаемость"]
+    end
+
+    subgraph Agents["Специализированные агенты"]
+        Orchestrator["Orchestrator Agent"]
+        AutoDevOps["AutoDevOps Agent"]
+        Terraform["Terraform Agent"]
+        Deployment["Deployment Agent"]
+    end
+
+    Servers["Пользовательские серверы"]
+    LLM["LLM API"]
+    Alerts["Чат / внешние оповещения"]
+
+    User --> Frontend --> API
+    API --> Runtime
+    Scheduler --> Runtime
+    Runtime --> Registry
+    Runtime --> Orchestrator
+    Orchestrator --> AutoDevOps
+    Orchestrator --> Terraform
+    Orchestrator --> Deployment
+    AutoDevOps --> Retrieval
+    Terraform --> Retrieval
+    Retrieval --> Storage
+    Retrieval --> Vector
+    AutoDevOps --> Gateway
+    Terraform --> Gateway
+    Gateway --> Servers
+    Runtime --> Policy
+    AutoDevOps --> LLM
+    Terraform --> LLM
+    Orchestrator --> LLM
+    Runtime --> Audit
+    Gateway --> Audit
+    Runtime --> Alerts

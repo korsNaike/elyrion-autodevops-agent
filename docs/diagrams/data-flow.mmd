@@ -1,0 +1,25 @@
+flowchart LR
+    User["Пользовательский запрос / плановый запуск"] --> API["Входной слой"]
+    API --> State["Состояние оркестратора"]
+    State --> Memory["Память сессии"]
+    State --> Operational["Операционное состояние"]
+    State --> Retrieval["Слой retrieval"]
+    Retrieval --> Inventory["Операционные метаданные"]
+    Retrieval --> Vector["Индекс runbook и базы знаний"]
+    Retrieval --> Evidence["Временный буфер данных наблюдения"]
+    Evidence --> LLM["Сборка контекста для LLM"]
+    Memory --> LLM
+    State --> LLM
+    LLM --> Plan["План / tool calls / handoff"]
+    Plan --> Policy["Движок policy"]
+    Policy --> Approvals["Хранилище подтверждений"]
+    Approvals --> State
+    Policy --> Gateway["Шлюз инструментов"]
+    Gateway --> Servers["Операции на серверах"]
+    Servers --> Results["Санитизированные результаты"]
+    Results --> Evidence
+    Results --> Operational
+    Results --> Audit["Хранилище аудита"]
+    Plan --> Alerts["Оповещения в чат / UI-действия"]
+    Policy --> Audit
+    LLM --> Audit

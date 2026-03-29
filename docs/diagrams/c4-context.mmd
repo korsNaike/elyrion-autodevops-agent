@@ -1,0 +1,33 @@
+%% C4-представление уровня контекста: акцент на границах и связях, а не на строгой нотации
+flowchart LR
+    User["Пользователь / оператор"]
+    Frontend["Чатовый интерфейс Elyrion"]
+
+    subgraph Elyrion["Граница платформы Elyrion"]
+        Backend["Единый backend API"]
+        Orchestrator["Orchestrator Agent"]
+        AutoDevOps["AutoDevOps Agent"]
+        Terraform["Terraform Agent"]
+        Deployment["Deployment Agent"]
+    end
+
+    Servers["Пользовательские серверы / сервисы"]
+    LLM["LLM API"]
+    Knowledge["Источники знаний / runbook"]
+    Alerts["Каналы оповещений"]
+    Secrets["Хранилище секретов"]
+
+    User --> Frontend
+    Frontend --> Backend
+    Backend --> Orchestrator
+    Orchestrator --> AutoDevOps
+    Orchestrator --> Terraform
+    Orchestrator --> Deployment
+    AutoDevOps --> Servers
+    AutoDevOps --> Alerts
+    AutoDevOps --> Secrets
+    AutoDevOps --> LLM
+    Terraform --> LLM
+    Orchestrator --> LLM
+    AutoDevOps --> Knowledge
+    Terraform --> Knowledge

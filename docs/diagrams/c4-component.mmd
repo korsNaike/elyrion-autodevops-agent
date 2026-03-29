@@ -1,0 +1,43 @@
+flowchart TB
+    subgraph AutoDevOpsCore["Ядро AutoDevOps Agent"]
+        Intake["Нормализация запроса"]
+        Planner["Узел диагностики и планирования"]
+        Retriever["Сборщик контекста"]
+        Router["Выбор инструмента"]
+        Verifier["Узел постпроверки"]
+        Reporter["Формирование отчёта"]
+    end
+
+    subgraph SharedPlatform["Общие платформенные сервисы"]
+        Orchestrator["Интерфейс передачи задач от оркестратора"]
+        Policy["Проверка policy"]
+        Approvals["Менеджер подтверждений"]
+        Gateway["Шлюз инструментов"]
+        Memory["Память сессии"]
+        Inventory["Инвентарь серверов"]
+        Audit["Хранилище аудита"]
+    end
+
+    subgraph Execution["Адаптеры выполнения"]
+        Observation["Диагностические операции"]
+        ExecutionOps["Операции с изменением состояния"]
+        SSH["SSH-транспорт"]
+    end
+
+    Orchestrator --> Intake
+    Intake --> Retriever
+    Retriever --> Memory
+    Retriever --> Inventory
+    Retriever --> Planner
+    Planner --> Policy
+    Planner --> Router
+    Router --> Gateway
+    Gateway --> Observation
+    Gateway --> ExecutionOps
+    Observation --> SSH
+    ExecutionOps --> SSH
+    Policy --> Approvals
+    Gateway --> Verifier
+    Verifier --> Reporter
+    Reporter --> Audit
+    Reporter --> Orchestrator

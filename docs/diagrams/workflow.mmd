@@ -1,0 +1,26 @@
+%% Обзор workflow мультиагентной платформы
+flowchart TD
+    Start["Запуск: user_request или scheduled_check"] --> Load["Загрузка сессии, области действия и policy-контекста"]
+    Load --> Route["Оркестратор выбирает специализированного агента"]
+    Route --> Structured["Сбор памяти сессии и инвентарных данных"]
+    Structured --> Enough{"Структурированного контекста достаточно?"}
+    Enough -- "Yes" --> Observe["Запуск безопасных read-only проверок"]
+    Enough -- "No" --> Semantic["Семантический retrieval по runbook и документации"]
+    Semantic --> Observe
+    Observe --> Diagnose["Формирование диагноза и следующего шага"]
+    Diagnose --> NeedAction{"Нужно действие с изменением состояния?"}
+    NeedAction -- "No" --> Respond["Вернуть отчёт / алерт / рекомендацию"]
+    NeedAction -- "Yes" --> Policy["Проверка policy и уровня риска"]
+    Policy --> Allowed{"Действие разрешено guardrails?"}
+    Allowed -- "No" --> Fallback["Вернуть ограниченный fallback-ответ"]
+    Allowed -- "Yes" --> Approval{"Подтверждение требуется и уже есть?"}
+    Approval -- "No" --> Pending["Сохранить ожидание подтверждения и уведомить пользователя"]
+    Approval -- "Yes" --> Execute["Запустить типовую операцию через шлюз инструментов"]
+    Execute --> Verify["Постпроверка результата"]
+    Verify --> Success{"Результат подтверждён?"}
+    Success -- "Yes" --> Respond
+    Success -- "No" --> Recover["Вернуть частичный успех / следующий безопасный шаг / handoff"]
+    Recover --> Respond
+    Fallback --> Respond
+    Pending --> End["Условие остановки"]
+    Respond --> End
